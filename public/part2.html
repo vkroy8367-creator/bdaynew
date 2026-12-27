@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+    <meta name="theme-color" content="#f9e8ef">
+    <title>A Tiny Surprise for Akansha</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Caveat:wght@500;600;700&display=swap');
+
+        :root {
+            --pink: #f5cbd9;
+            --rose: #d986a6;
+            --cream: #fff8ee;
+            --ink: #554653
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html {
+            min-height: 100%;
+            height: 100%;
+            -webkit-text-size-adjust: 100%
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+            overscroll-behavior: none;
+            color: var(--ink)
+        }
+
+        body {
+            background: #f8e9ef
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: none;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            text-align: center;
+            padding: max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+            align-items: center;
+            justify-content: center;
+            flex-direction: column
+        }
+
+        .scene.active {
+            display: flex;
+            animation: appear .75s ease both
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(1.025)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin: 8px 0
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 9vw, 4.6rem);
+            line-height: 1.05
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 7vw, 3rem)
+        }
+
+        p {
+            line-height: 1.65;
+            max-width: 520px
+        }
+
+        .eyebrow {
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            font-size: .68rem;
+            font-weight: 700;
+            color: #a56c88
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 24px;
+            background: #bd7897;
+            color: white;
+            font: 600 .95rem 'DM Sans';
+            box-shadow: 0 8px 22px #a66a8738;
+            cursor: pointer;
+            min-height: 48px;
+            touch-action: manipulation;
+            user-select: none;
+            transition: .2s
+        }
+
+        .btn:active {
+            transform: scale(.96)
+        }
+
+        .hint {
+            font-size: .8rem;
+            opacity: .7;
+            margin-top: 14px
+        }
+
+        .float {
+            position: absolute;
+            animation: bob 4s ease-in-out infinite;
+            pointer-events: none
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-13px) rotate(3deg)
+            }
+        }
+
+        .cloud {
+            width: 110px;
+            height: 38px;
+            background: #fff9f5;
+            border-radius: 40px;
+            opacity: .8;
+            filter: drop-shadow(0 5px 8px #d5a9ba55)
+        }
+
+        .cloud:before,
+        .cloud:after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+            bottom: 8px
+        }
+
+        .cloud:before {
+            width: 48px;
+            height: 48px;
+            left: 17px
+        }
+
+        .cloud:after {
+            width: 58px;
+            height: 58px;
+            right: 13px
+        }
+
+        .cat {
+            font-size: clamp(2.6rem, 10vw, 5rem);
+            filter: drop-shadow(0 6px 4px #946b7b30)
+        }
+
+        .spark {
+            color: #fff;
+            font-size: 24px
+        }
+
+        .envelope {
+            width: 190px;
+            height: 125px;
+            background: #e9b9cc;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 16px 30px #9b6c8340;
+            margin: 25px auto 28px;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #f4d2de;
+            clip-path: polygon(0 0, 50% 57%, 100% 0);
+            border-radius: 8px
+        }
+
+        .envelope:after {
+            content: '♥';
+            position: absolute;
+            top: 49px;
+            left: calc(50% - 12px);
+            font-size: 25px;
+            color: #bd7897
+        }
+
+        .lettercard {
+            background: #fffaf3;
+            padding: 28px 24px;
+            border-radius: 18px;
+            max-width: 520px;
+            box-shadow: 0 18px 50px #6d52601c;
+            transform: rotate(-1deg)
+        }
+
+        .night {
+            background: radial-gradient(ellipse at 50% 10%, #37334e, #171b32 65%);
+            color: #fdf3e8
+        }
+
+        .moon {
+            position: absolute;
+            top: 9%;
+            right: 13%;
+            font-size: 62px;
+            color: #f7e8b6
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#fff 1px, transparent 1.5px);
+            background-size: 57px 57px;
+            opacity: .45
+        }
+
+        .bulb {
+            font-size: 72px;
+            margin: 15px;
+            filter: drop-shadow(0 0 0 transparent);
+            transition: .6s
+        }
+
+        .lit .bulb {
+            filter: drop-shadow(0 0 28px #ffe9a8);
+            color: #ffe9a8
+        }
+
+        .room {
+            background: linear-gradient(#f7e8ee, #f9f0e7 75%)
+        }
+
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 36%;
+            background: linear-gradient(145deg, transparent 0 20%, #b7c9c8 20.2% 38%, transparent 38.2%), linear-gradient(35deg, transparent 0 23%, #8ea8a9 23.2% 50%, transparent 50.2%), linear-gradient(145deg, transparent 0 45%, #d0d9d1 45.2% 65%, transparent 65.2%);
+            opacity: .7
+        }
+
+        .cake {
+            position: relative;
+            width: 230px;
+            height: 178px;
+            margin: 20px auto 10px;
+            cursor: pointer;
+            isolation: isolate;
+            animation: cakeFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 14px 12px #b97c9630)
+        }
+
+        @keyframes cakeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-1deg)
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(1deg)
+            }
+        }
+
+        .cake:before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            bottom: -2px;
+            left: 5px;
+            width: 220px;
+            height: 25px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, #d8a6b7aa, transparent 70%)
+        }
+
+        .cake .base {
+            left: 20px;
+            width: 190px;
+            height: 88px;
+            background: linear-gradient(100deg, #e8a9c0, #f3c5d3 48%, #df9db7);
+            border-radius: 13px 13px 22px 22px;
+            box-shadow: inset 0 -12px #d78ca8, inset 0 5px #f9dce5
+        }
+
+        .cake .top {
+            left: 20px;
+            bottom: 72px;
+            width: 190px;
+            height: 44px;
+            background: radial-gradient(ellipse at 50% 30%, #fff 0, #fff3ec 72%);
+            border-bottom: 7px solid #f1c3d1;
+            box-shadow: 0 4px 0 #f6d4df
+        }
+
+        .cake .icing {
+            left: 36px;
+            bottom: 43px;
+            width: 25px;
+            height: 42px;
+            border-radius: 0 0 15px 15px;
+            background: #fff1e9;
+            box-shadow: 38px 7px #fff1e9, 78px -1px #fff1e9, 118px 6px #fff1e9
+        }
+
+        .cake .candle {
+            bottom: 113px;
+            left: 110px;
+            height: 40px;
+            box-shadow: 0 0 0 3px #ffffff77;
+            border-radius: 4px
+        }
+
+        .cake .flame {
+            width: 13px;
+            height: 19px;
+            left: -1px;
+            top: -21px;
+            animation: flicker .55s infinite alternate, flameGlow 1.1s infinite ease-in-out
+        }
+
+        @keyframes flameGlow {
+            50% {
+                box-shadow: 0 0 28px 8px #ffc65eaa
+            }
+        }
+
+        .cake .sprinkle {
+            position: absolute;
+            z-index: 3;
+            width: 5px;
+            height: 11px;
+            border-radius: 5px;
+            background: #b7a5d9;
+            bottom: 28px;
+            left: 65px;
+            transform: rotate(35deg)
+        }
+
+        .cake .sprinkle.s2 {
+            left: 105px;
+            bottom: 19px;
+            background: #f7d16e;
+            transform: rotate(-35deg)
+        }
+
+        .cake .sprinkle.s3 {
+            left: 157px;
+            bottom: 31px;
+            background: #9fc7b7;
+            transform: rotate(55deg)
+        }
+
+        .cake .berry {
+            position: absolute;
+            z-index: 4;
+            bottom: 81px;
+            left: 47px;
+            font-size: 19px;
+            animation: berryWiggle 2s infinite ease-in-out
+        }
+
+        .cake .berry.b2 {
+            left: 165px;
+            bottom: 82px;
+            animation-delay: .6s
+        }
+
+        @keyframes berryWiggle {
+            50% {
+                transform: translateY(-5px) rotate(12deg)
+            }
+        }
+
+        .cake .slice {
+            position: absolute;
+            z-index: 5;
+            right: 12px;
+            bottom: 5px;
+            width: 62px;
+            height: 58px;
+            background: linear-gradient(#fff1e9 0 28%, #e7a9bd 29% 100%);
+            border: 2px solid #fff7f1;
+            border-radius: 8px 8px 13px 13px;
+            opacity: 0;
+            transform: translate(0, 0) rotate(0);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)
+        }
+
+        .cake.cut .slice {
+            opacity: 1;
+            animation: slicePop .8s cubic-bezier(.2, .8, .2, 1) forwards
+        }
+
+        @keyframes slicePop {
+            to {
+                transform: translate(45px, -18px) rotate(17deg)
+            }
+        }
+
+        .cake.cut {
+            animation: cutBounce .65s ease both
+        }
+
+        @keyframes cutBounce {
+            30% {
+                transform: scale(1.08) rotate(-5deg)
+            }
+
+            65% {
+                transform: scale(.96) rotate(3deg)
+            }
+
+            100% {
+                transform: scale(1) rotate(-2deg)
+            }
+        }
+
+        .cakeparty {
+            position: relative;
+            max-width: 340px;
+            margin: auto
+        }
+
+        .cake-float {
+            position: absolute;
+            z-index: 4;
+            font-size: 27px;
+            pointer-events: none;
+            animation: orbitFloat 3s ease-in-out infinite
+        }
+
+        .cake-float.one {
+            left: -3px;
+            top: 22px
+        }
+
+        .cake-float.two {
+            right: -4px;
+            top: 35px;
+            animation-delay: .7s
+        }
+
+        .cake-float.three {
+            left: 20px;
+            bottom: 5px;
+            animation-delay: 1.2s
+        }
+
+        @keyframes orbitFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-8deg)
+            }
+
+            50% {
+                transform: translateY(-17px) rotate(10deg)
+            }
+        }
+
+        .cake-cat {
+            font-size: 43px;
+            display: inline-block;
+            animation: catPeek 2.8s ease-in-out infinite;
+            transform-origin: bottom center
+        }
+
+        @keyframes catPeek {
+
+            0%,
+            100% {
+                transform: translateY(8px) rotate(-5deg)
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(5deg)
+            }
+        }
+
+        .cake-hint {
+            font: 600 1.15rem 'Caveat';
+            color: #b36f8d;
+            animation: hintPulse 1.8s infinite
+        }
+
+        @keyframes hintPulse {
+            50% {
+                transform: scale(1.06);
+                opacity: .65
+            }
+        }
+
+        .cake .base {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 190px;
+            height: 82px;
+            background: #e7a9bd;
+            border-radius: 12px 12px 20px 20px;
+            box-shadow: inset 0 -12px #d78ca8
+        }
+
+        .cake .top {
+            position: absolute;
+            left: 10px;
+            bottom: 65px;
+            width: 190px;
+            height: 42px;
+            background: #fff1e9;
+            border-radius: 50%;
+            border-bottom: 7px solid #f1c3d1
+        }
+
+        .cake .icing {
+            position: absolute;
+            left: 26px;
+            bottom: 42px;
+            width: 25px;
+            height: 37px;
+            border-radius: 0 0 15px 15px;
+            background: #fff1e9;
+            box-shadow: 38px 7px #fff1e9, 78px -1px #fff1e9, 118px 6px #fff1e9
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 103px;
+            left: 100px;
+            width: 10px;
+            height: 39px;
+            background: repeating-linear-gradient(45deg, #fff 0 5px, #b7a5d9 5px 9px);
+            border-radius: 4px
+        }
+
+        .flame {
+            position: absolute;
+            top: -19px;
+            left: 0;
+            width: 10px;
+            height: 17px;
+            background: #ffc65e;
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 0 0 18px #ffc65e;
+            animation: flicker .7s infinite alternate
+        }
+
+        @keyframes flicker {
+            to {
+                transform: scale(.82) rotate(7deg)
+            }
+        }
+
+        .cake.cut {
+            transform: rotate(-3deg);
+            transition: .5s
+        }
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 14px;
+            animation: fall 3.2s linear forwards;
+            z-index: 10;
+            pointer-events: none
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(800deg);
+                opacity: .2
+            }
+        }
+
+        @keyframes cakeBit {
+            0% {
+                transform: translateY(15px) scale(.4) rotate(0);
+                opacity: 0
+            }
+
+            25% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-95px) scale(1.2) rotate(40deg);
+                opacity: 0
+            }
+        }
+
+        .hand {
+            font: 600 1.45rem 'Caveat';
+            line-height: 1.45;
+            text-align: left
+        }
+
+        .finalcats {
+            font-size: 48px
+        }
+
+        .tiny {
+            font-size: .78rem;
+            opacity: .65
+        }
+
+        .scene button {
+            position: relative;
+            z-index: 2;
+            transition: transform .25s, box-shadow .25s
+        }
+
+        /* Give every screen its own playful button personality and placement. */
+        #s1 .btn {
+            transform: rotate(-2deg) translateX(-10px);
+            border-radius: 18px 28px 18px 28px;
+            background: linear-gradient(110deg, #bd7897, #d99ab2)
+        }
+
+        #s1 .btn:hover {
+            transform: rotate(2deg) translateX(5px) scale(1.04)
+        }
+
+        #s2 .btn {
+            transform: translateX(24px) rotate(2deg);
+            border: 1px solid #f7e8b6;
+            background: #f7e8b6;
+            color: #51435b;
+            box-shadow: 0 0 25px #ffe9a866
+        }
+
+        #s2 .btn:hover {
+            transform: translateX(24px) rotate(-2deg) scale(1.05)
+        }
+
+        #s3 .btn {
+            border-radius: 10px 26px 26px 26px;
+            transform: translateX(-18px);
+            background: #7f9f98;
+            box-shadow: 5px 5px 0 #d2b6c6
+        }
+
+        #s3 .btn:hover {
+            transform: translateX(-8px) translateY(-3px)
+        }
+
+        #s4 .btn {
+            border-radius: 12px 30px 12px 30px;
+            background: linear-gradient(100deg, #c77c9d, #e3a2b8);
+            transform: translateX(18px) rotate(1deg)
+        }
+
+        #s4 .btn:hover {
+            transform: translateX(18px) rotate(-2deg) scale(1.06)
+        }
+
+        #s5 .btn {
+            border-radius: 8px 24px 8px 24px;
+            background: #8d85b7;
+            transform: rotate(-2deg) translateX(-12px)
+        }
+
+        #s5 .btn:hover {
+            transform: rotate(2deg) translateX(0) scale(1.04)
+        }
+
+        #s6 .btn {
+            border-radius: 24px 8px 24px 8px;
+            background: #a97991;
+            transform: translateX(16px) rotate(-1deg)
+        }
+
+        #s6 .btn:hover {
+            transform: translateX(5px) rotate(1deg) scale(1.04)
+        }
+
+        #s7 .btn {
+            border-radius: 6px 22px 22px 22px;
+            background: #9b83ae;
+            transform: rotate(1deg) translateX(-14px)
+        }
+
+        #s7 .btn:hover {
+            transform: rotate(-1deg) translateX(0) scale(1.04)
+        }
+
+        #s8 .btn {
+            border-radius: 30px 10px 30px 10px;
+            background: #7f9f98;
+            transform: translateX(12px) rotate(2deg)
+        }
+
+        #s8 .btn:hover {
+            transform: translateX(0) rotate(-2deg) scale(1.05)
+        }
+
+        /* A different animated mood on every screen */
+        #s1 .envelope {
+            animation: envelopeHover 2.4s ease-in-out infinite
+        }
+
+        @keyframes envelopeHover {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg)
+            }
+
+            50% {
+                transform: translateY(-13px) rotate(3deg)
+            }
+        }
+
+        #s1 .content h1 {
+            animation: titlePop .9s cubic-bezier(.2, 1.5, .5, 1) both
+        }
+
+        @keyframes titlePop {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.88)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        #s2 .stars {
+            animation: starDrift 22s linear infinite
+        }
+
+        @keyframes starDrift {
+            to {
+                background-position: 114px 171px
+            }
+        }
+
+        #s2 .moon {
+            animation: moonGlow 3s ease-in-out infinite
+        }
+
+        @keyframes moonGlow {
+            50% {
+                text-shadow: 0 0 28px #f7e8b6;
+                transform: rotate(12deg) scale(1.08)
+            }
+        }
+
+        #s2 .bulb {
+            animation: bulbSwing 3s ease-in-out infinite;
+            transform-origin: 50% -30px
+        }
+
+        @keyframes bulbSwing {
+
+            0%,
+            100% {
+                transform: rotate(-8deg)
+            }
+
+            50% {
+                transform: rotate(8deg)
+            }
+        }
+
+        #s3 .mountains {
+            animation: mountainMist 7s ease-in-out infinite alternate
+        }
+
+        @keyframes mountainMist {
+            to {
+                filter: hue-rotate(18deg);
+                transform: scale(1.04) translateY(-5px)
+            }
+        }
+
+        #s3 h1 {
+            animation: mountainRise 1.2s cubic-bezier(.2, .8, .2, 1) both
+        }
+
+        @keyframes mountainRise {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+                letter-spacing: 8px
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                letter-spacing: 0
+            }
+        }
+
+        #s3 .content>div[style*="font-size:48px"] {
+            animation: iconSway 3s ease-in-out infinite
+        }
+
+        @keyframes iconSway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg) scale(1)
+            }
+
+            50% {
+                transform: rotate(5deg) scale(1.08)
+            }
+        }
+
+        #s4 {
+            background-image: radial-gradient(#fff 1.5px, transparent 2px), linear-gradient(#f9e7ee, #fff4e8) !important;
+            background-size: 34px 34px, auto;
+            animation: cakeBackdrop 9s linear infinite
+        }
+
+        @keyframes cakeBackdrop {
+            to {
+                background-position: 34px 34px, 0 0
+            }
+        }
+
+        #s4 .cake-cat {
+            animation: catPeek 1.7s ease-in-out infinite, catTwinkle 2.8s infinite
+        }
+
+        @keyframes catTwinkle {
+            50% {
+                filter: drop-shadow(0 0 12px #f0a9c5)
+            }
+        }
+
+        #s5 .content>div:first-child {
+            animation: partyPop .8s cubic-bezier(.15, 1.6, .4, 1) both, partyWiggle 2.2s 1s ease-in-out infinite
+        }
+
+        @keyframes partyPop {
+            from {
+                opacity: 0;
+                transform: scale(.1) rotate(-35deg)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0)
+            }
+        }
+
+        @keyframes partyWiggle {
+
+            0%,
+            100% {
+                transform: rotate(-4deg)
+            }
+
+            50% {
+                transform: rotate(4deg) scale(1.1)
+            }
+        }
+
+        #s5 h1 {
+            animation: wordBounce 1s .2s both
+        }
+
+        @keyframes wordBounce {
+            0% {
+                opacity: 0;
+                transform: translateY(50px)
+            }
+
+            65% {
+                transform: translateY(-10px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        #s6 .lettercard {
+            animation: letterUnfold 1s cubic-bezier(.2, .8, .2, 1) both
+        }
+
+        @keyframes letterUnfold {
+            from {
+                opacity: 0;
+                transform: rotate(-8deg) scale(.7) translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: rotate(-1deg) scale(1) translateY(0)
+            }
+        }
+
+        #s6 .hand {
+            animation: inkAppear 1.8s .25s both
+        }
+
+        @keyframes inkAppear {
+            from {
+                opacity: 0;
+                clip-path: inset(0 100% 0 0)
+            }
+
+            to {
+                opacity: 1;
+                clip-path: inset(0 0 0 0)
+            }
+        }
+
+        #s7 .personal-letter {
+            animation: letterUnfold 1.1s cubic-bezier(.2, .8, .2, 1) both;
+            box-shadow: 0 20px 45px #9d6d8a2a, 8px 8px 0 #f0d3df
+        }
+
+        #s7 .personal-letter p {
+            animation: inkAppear 2.2s .4s both
+        }
+
+        #s7 .float {
+            animation: orbitFloat 3s ease-in-out infinite, decorSpin 8s linear infinite
+        }
+
+        @keyframes decorSpin {
+            to {
+                filter: hue-rotate(360deg)
+            }
+        }
+
+        #s8 .float {
+            animation: balloonDance 4s ease-in-out infinite
+        }
+
+        @keyframes balloonDance {
+
+            0%,
+            100% {
+                transform: translateY(12px) rotate(-8deg)
+            }
+
+            50% {
+                transform: translateY(-28px) rotate(8deg)
+            }
+        }
+
+        #s8 h1 {
+            animation: finalShine 3s ease-in-out infinite
+        }
+
+        @keyframes finalShine {
+            50% {
+                text-shadow: 0 0 22px #d38eaf88;
+                transform: scale(1.025)
+            }
+        }
+
+        /* Keep the long personal-message page scrollable and its next button reachable on phones. */
+        #s7 {
+            display: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+            justify-content: flex-start;
+            align-items: center;
+            padding: clamp(18px, 4vh, 34px) 16px calc(92px + env(safe-area-inset-bottom));
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain
+        }
+
+        #s7.active {
+            display: flex
+        }
+
+        #s7 .content {
+            flex: 0 0 auto;
+            margin: auto;
+            max-width: 650px;
+            padding-bottom: 8px
+        }
+
+        #s7 .personal-letter {
+            transform: none !important;
+            margin: 14px auto 18px !important;
+            padding: clamp(20px, 5vw, 30px) clamp(18px, 5vw, 28px);
+        }
+
+        #s7 .personal-letter .hand {
+            font-size: clamp(1.12rem, 4.5vw, 1.45rem);
+            line-height: 1.42;
+            overflow-wrap: anywhere
+        }
+
+        #s7 .btn {
+            position: sticky;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            z-index: 20;
+            margin: 8px auto 0;
+            display: block;
+            max-width: 100%;
+            box-shadow: 0 8px 24px #72546b44, 0 0 0 6px #f8e5edcc;
+            transform: none !important
+        }
+
+        #s7 .btn:hover {
+            transform: scale(1.04) !important
+        }
+
+        @media(max-width:480px) {
+            #s7 {
+                padding-left: 14px;
+                padding-right: 14px
+            }
+
+            #s7 h2 {
+                font-size: clamp(1.55rem, 7vw, 2.2rem)
+            }
+
+            #s7 .content>p {
+                font-size: .92rem;
+                margin: 8px auto 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        .scene .content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            width: 100%
+        }
+
+        @media (max-width: 600px) {
+            .scene {
+                padding-left: 14px;
+                padding-right: 14px;
+                padding-top: max(16px, env(safe-area-inset-top));
+                padding-bottom: max(22px, env(safe-area-inset-bottom));
+            }
+            .scene .content {
+                width: min(100%, 560px);
+                margin: auto;
+            }
+            .btn {
+                max-width: 100%;
+                min-height: 48px;
+                padding: 13px 20px;
+                font-size: .94rem;
+                white-space: normal;
+            }
+            .envelope {
+                width: min(190px, 58vw);
+                height: auto;
+                aspect-ratio: 190 / 125;
+            }
+            .lettercard {
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+            .cakeparty {
+                max-width: 100%;
+                transform: scale(.92);
+                transform-origin: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 { font-size: clamp(2rem, 10vw, 3.2rem); }
+            h2 { font-size: clamp(1.55rem, 8vw, 2.35rem); }
+            .scene { padding-left: 12px; padding-right: 12px; }
+            .lettercard { padding: 18px 15px; }
+        }
+
+        @media (max-height: 620px) and (orientation: landscape) {
+            .scene { justify-content: flex-start; }
+            .scene .content { margin: auto; }
+            .float { opacity: .65; }
+        }
+
+        @media(max-height:700px) {
+            .cake {
+                transform: scale(.82);
+                margin: 2px auto
+            }
+
+            .cake.cut {
+                transform: scale(.82) rotate(-3deg)
+            }
+
+            .scene {
+                padding: 14px
+            }
+        }
+    </style>
+
+    <style>
+      .music-toggle{position:fixed;z-index:10000;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));border:1px solid rgba(120,75,80,.25);border-radius:999px;padding:10px 14px;background:rgba(255,248,244,.9);color:#75404e;font:600 13px/1.1 system-ui,sans-serif;box-shadow:0 4px 18px #5a263322;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:manipulation}
+      .music-toggle:focus-visible{outline:3px solid #d9799a;outline-offset:3px}
+      @media(max-width:480px){.music-toggle{padding:9px 12px;font-size:12px}}
+    
+
+        /* Phone readability and spacing refinements */
+        html { min-height: 100%; }
+        body { min-height: 100svh; }
+        button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        @media (max-width: 600px) {
+            .scene { min-height: 100svh; min-height: 100dvh; }
+            .scene .content { width: min(100%, 560px); }
+            .scene .btn { min-height: 48px; }
+            #s7 .personal-letter {
+                padding: 17px 16px !important;
+                margin: 12px auto 14px !important;
+                border-radius: 16px;
+            }
+            #s7 .personal-letter .hand {
+                font-size: clamp(.98rem, 3.8vw, 1.12rem) !important;
+                line-height: 1.38 !important;
+                letter-spacing: 0;
+            }
+            #s7 .personal-letter > div.hand {
+                font-size: 1rem !important;
+            }
+            #s7 .float { opacity: .45; z-index: 0; pointer-events: none; }
+            #s7 .content { position: relative; z-index: 1; }
+            #s7 h2 { margin-bottom: 8px; }
+            #s7 .content > p { font-size: .9rem; line-height: 1.4; }
+        }
+        @media (max-width: 380px) {
+            #s7 .personal-letter .hand { font-size: .96rem !important; line-height: 1.34 !important; }
+            #s7 .personal-letter { padding: 15px 13px !important; }
+        }
+</style>
+  <style>
+/* On phones, keep the letter button in normal flow so it never covers text. */
+@media (max-width: 700px) {
+  .scene { inset: 0; height: 100%; }
+  #s7.active { display: flex; padding: 70px 14px 28px; }
+  #s7 .content { margin: 0 auto; width: 100%; }
+  #s7 .btn { position: static; bottom: auto; margin: 12px auto 0; }
+  #s7 .personal-letter { width: 100%; }
+  #s7 .personal-letter .hand { overflow-wrap: anywhere; }
+  #s7 .float { display: none; }
+}
+</style>
+
+<style>
+/* FINAL PHONE LAYOUT FIX
+   Keeps the personal letter readable and prevents decorative elements from
+   colliding with the heading/button on narrow screens. */
+@media (max-width: 700px) {
+  #s7 {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    padding: calc(78px + env(safe-area-inset-top, 0px)) 14px
+             calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #s7 .content {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+  }
+
+  #s7 .float {
+    display: none !important;
+  }
+
+  #s7 .eyebrow {
+    font-size: 0.68rem !important;
+    letter-spacing: .18em !important;
+    margin-bottom: 8px !important;
+  }
+
+  #s7 h2 {
+    font-size: clamp(1.65rem, 7.2vw, 2.15rem) !important;
+    line-height: 1.12 !important;
+    margin: 6px 0 10px !important;
+  }
+
+  #s7 .content > p {
+    font-size: clamp(.9rem, 3.8vw, 1rem) !important;
+    line-height: 1.45 !important;
+    margin: 0 auto 12px !important;
+  }
+
+  #s7 .personal-letter {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px auto 16px !important;
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+    transform: none !important;
+  }
+
+  #s7 .personal-letter > div:first-child {
+    font-size: 1.35rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 10px !important;
+  }
+
+  #s7 .personal-letter .hand {
+    font-size: clamp(.98rem, 3.9vw, 1.12rem) !important;
+    line-height: 1.52 !important;
+    letter-spacing: 0 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  #s7 .personal-letter > div.hand {
+    font-size: .98rem !important;
+    margin-top: 12px !important;
+  }
+
+  #s7 .btn {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 10px auto 0 !important;
+    transform: none !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #s7 {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #s7 h2 {
+    font-size: 1.6rem !important;
+  }
+  #s7 .personal-letter {
+    padding: 16px 14px !important;
+  }
+  #s7 .personal-letter .hand {
+    font-size: .96rem !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* First-page phone fix: give the finished heart-tree enough room to breathe. */
+@media (max-width: 700px) {
+  .tree {
+    width: 100vw !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+  }
+
+  .wish {
+    left: 6% !important;
+    right: 6% !important;
+    bottom: calc(12% + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: 88% !important;
+  }
+
+  .wish__hero {
+    font-size: clamp(32px, 9vw, 48px) !important;
+    white-space: normal !important;
+    line-height: 1 !important;
+  }
+
+  .wish__sub {
+    font-size: clamp(13px, 3.6vw, 18px) !important;
+  }
+
+  .replay {
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100% - 24px) !important;
+  }
+}
+</style>
+
+</head>
+
+<body>
+    <audio id="birthdayMusic" src="/audio/birthday-song.mp3" preload="auto" loop></audio>
+    <button id="musicToggle" class="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false">♫ <span>Play music</span></button>
+    <section class="scene active" id="s1" style="background:linear-gradient(145deg,#f8e4ec,#f7eee5 65%,#e8e4f5)">
+        <div class="float cloud" style="top:13%;left:8%"></div>
+        <div class="float cloud" style="top:22%;right:8%;animation-delay:1s;transform:scale(.75)"></div>
+        <div class="float cat" style="left:8%;bottom:13%">🐈</div>
+        <div class="float" style="right:9%;bottom:15%;font-size:36px">🌷</div>
+        <div class="float spark" style="top:18%;left:25%">✦</div>
+        <div class="float spark" style="top:30%;right:22%">✧</div>
+        <div class="content">
+            <div class="eyebrow">a little something, just for you</div>
+            <div class="envelope" onclick="go(2)" aria-label="Open surprise"></div>
+            <h1>Akansha, a tiny<br>surprise awaits! ♡</h1>
+            <p>A little world of fluffy paws, mountain skies and birthday magic has been made just for you.</p><button
+                class="btn" onclick="go(2)">Open your surprise ✨</button>
+            <div class="hint">tap the envelope or the button</div>
+        </div>
+    </section>
+    <section class="scene night" id="s2">
+        <div class="stars"></div>
+        <div class="moon">☾</div>
+        <div class="content">
+            <div class="eyebrow" style="color:#d9c4dd">psst… one more thing</div>
+            <div class="bulb">💡</div>
+            <h2>It's a little dark in here…</h2>
+            <p>Shall we turn on the birthday magic?</p><button class="btn" onclick="lightsOn()">Turn on the lights
+                ✨</button>
+        </div>
+        <div class="float" style="bottom:10%;left:12%;font-size:35px">🐾</div>
+    </section>
+    <section class="scene room" id="s3">
+        <div class="mountains"></div>
+        <div class="content">
+            <div class="float" style="top:8%;left:8%;font-size:35px">☁️</div>
+            <div class="float" style="top:12%;right:9%;font-size:32px">🐱</div>
+            <div class="eyebrow">the day is all yours</div>
+            <h1>Happy Birthday Akansha,<br>! 🎂</h1>
+            <p>May your year be as soft as a kitten's paws and as beautiful as a sunrise over the mountains.</p>
+            <div style="font-size:48px;margin:12px">🐈‍⬛　🏔️　🌸</div><button class="btn" onclick="go(4)">There's cake!
+                →</button>
+        </div>
+    </section>
+    <section class="scene" id="s4" style="background:linear-gradient(#f9e7ee,#fff4e8)">
+        <div class="content">
+            <div class="eyebrow">make a wish</div>
+            <h2>A cake for you</h2>
+            <p>Tap the cake to make your birthday wish. Don't forget to wish big!</p>
+            <div class="cakeparty"><span class="cake-float one">💗</span><span class="cake-float two">✨</span><span
+                    class="cake-float three">🍓</span>
+                <div class="cake-cat">🐱</div>
+                <div class="cake" id="cake" onclick="cutCake()">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="base"></div>
+                    <div class="top"></div>
+                    <div class="icing"></div><i class="sprinkle"></i><i class="sprinkle s2"></i><i
+                        class="sprinkle s3"></i><span class="berry">🍓</span><span class="berry b2">🍓</span>
+                    <div class="slice"></div>
+                </div>
+            </div><button class="btn" id="cakebtn" onclick="cutCake()">Cut the cake 🎂</button>
+            <div class="cake-hint" id="cakehint">A tiny kitty is waiting for the first slice!</div>
+            <div class="hint">tap the cake or the button</div>
+        </div>
+        <div class="float" style="bottom:10%;left:10%;font-size:36px">🐾</div>
+        <div class="float" style="top:13%;right:9%;font-size:34px">🌼</div>
+    </section>
+    <section class="scene" id="s5" style="background:linear-gradient(145deg,#f4e6f0,#e7edf0)">
+        <div class="content">
+            <div style="font-size:65px">🎉 🐈 🎉</div>
+            <div class="eyebrow">wish made!</div>
+            <h1>Let the magic<br>find you.</h1>
+            <p>May there always be new trails to wander, little paws to adore, and a thousand reasons to smile.</p>
+            <button class="btn" onclick="go(6)">One last thing… →</button>
+        </div>
+    </section>
+    <section class="scene" id="s6" style="background:linear-gradient(145deg,#eadff0,#f9e9e8)">
+        <div class="content">
+            <div class="eyebrow">a little birthday note</div>
+            <div class="lettercard">
+                <div style="font:700 1.5rem 'Caveat';color:#b36f8d">Dear Akansha,</div>
+                <p class="hand">I hope this new chapter brings you mountain-sized happiness, peaceful sunsets,
+                    spontaneous adventures and the kind of little moments that make your heart feel full. May life
+                    always be gentle with you, may your dreams find their way to you, and may you never run out of
+                    reasons to smile. Keep being wonderfully you.</p>
+                <div class="hand" style="text-align:right;color:#b36f8d">With lots of birthday magic ♡</div>
+            </div>
+            <div style="font-size:40px;margin:12px">🐱　🌙　🏔️</div><button class="btn" onclick="go(7)">Write her a
+                little note ♡</button>
+        </div>
+    </section>
+    <section class="scene" id="s7" style="background:linear-gradient(145deg,#f8e5ed,#f5edf8 55%,#e8f0e9)">
+        <div class="float" style="top:9%;left:9%;font-size:34px">🌷</div>
+        <div class="float" style="top:13%;right:9%;font-size:34px">🐾</div>
+        <div class="content">
+            <div class="eyebrow">a page just from you</div>
+            <h2>A little note for Akansha ♡</h2>
+            <p>Some things are better said from the heart. Here's a little note, already waiting just for you.</p>
+            <div class="lettercard personal-letter"
+                style="transform:rotate(-.5deg);text-align:left;margin:18px auto;width:100%">
+                <div style="font:700 1.5rem 'Caveat';color:#b36f8d;margin-bottom:8px">Dear Akansha,</div>
+                <p class="hand">I remember last year I messaged you and had forgotten your birthday, I wanted to make this
+                    year’s birthday grand but life took another turn. But still I hope with this small birthday
+                    website I would have been successfully put a smile on your face. My english is not englishing sorry
+                    for that, I hope you acheive the zenith of success in your life. You get everything BMW, YSL etc.
+                    I hope all the problems that you’re going through disappear and you get great people ahead in life.
+                    Have the happiest birthday. ♡</p>
+                <div class="hand" style="text-align:right;color:#b36f8d;margin-top:12px">— from me, with care ♡</div>
+            </div>
+            <button class="btn" onclick="go(8)">Send this little wish into the stars ✨</button>
+        </div>
+    </section>
+    <section class="scene" id="s8" style="background:linear-gradient(150deg,#f7dce7,#e7e4f4 55%,#e2eee8)">
+        <div class="float" style="top:10%;left:10%;font-size:48px">🎈</div>
+        <div class="float" style="top:18%;right:10%;font-size:42px;animation-delay:1s">🎈</div>
+        <div class="content">
+            <div class="finalcats">🐈‍⬛　🐈</div>
+            <div class="eyebrow">for the birthday girl</div>
+            <h1>Keep wandering,<br>keep wondering.</h1>
+            <p>Happy Birthday Akansha, ! May your life be full of soft purrs, tall mountains, golden skies and beautiful
+                beginnings.</p>
+            <div style="font-size:42px;margin:15px">🏔️　💗　🌷</div><button class="btn" onclick="restart()">Replay the
+                surprise ↻</button>
+            <p class="tiny">made with a little extra love & a lot of cat energy</p>
+        </div>
+    </section>
+    <script>
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        function playBirthdayMusic(){
+            if (!birthdayMusic) return;
+            birthdayMusic.volume = 0.62;
+            birthdayMusic.play().then(() => { musicToggle.innerHTML='♫ <span>Music on</span>'; musicToggle.setAttribute('aria-label','Mute birthday music'); musicToggle.setAttribute('aria-pressed','true'); }).catch(() => { musicToggle.innerHTML='♫ <span>Tap for music</span>'; });
+        }
+        musicToggle.addEventListener('click', () => {
+            if (birthdayMusic.paused) playBirthdayMusic();
+            else { birthdayMusic.pause(); musicToggle.innerHTML='♫ <span>Music off</span>'; musicToggle.setAttribute('aria-label','Play birthday music'); musicToggle.setAttribute('aria-pressed','false'); }
+        });
+        // Browsers may block audio after a page change; the visible button lets her start it with one tap.
+        window.addEventListener('load', () => { playBirthdayMusic(); }, { once:true });
+        let cut = false;
+        function go(n) { document.querySelectorAll('.scene').forEach(scene => scene.classList.remove('active')); document.getElementById('s' + n).classList.add('active'); if (n === 5) confetti(); }
+        function lightsOn() { document.getElementById('s2').classList.add('lit'); setTimeout(() => go(3), 650) }
+        function cutCake() { if (cut) return; cut = true; const cake = document.getElementById('cake'); cake.classList.add('cut'); document.getElementById('cakehint').textContent = 'Yay! The first slice is yours! 💗'; const button = document.getElementById('cakebtn'); button.textContent = 'Blow the candle & make a wish ✨'; button.onclick = makeWish; cakeBurst() }
+        function cakeBurst() { const stage = document.querySelector('#s4 .cakeparty'); const bits = ['💗', '✨', '🍓', '🐾', '🌸']; for (let i = 0; i < 18; i++) { const bit = document.createElement('span'); bit.textContent = bits[i % bits.length]; bit.style.position = 'absolute'; bit.style.left = (8 + Math.random() * 84) + '%'; bit.style.top = (18 + Math.random() * 65) + '%'; bit.style.fontSize = (15 + Math.random() * 15) + 'px'; bit.style.pointerEvents = 'none'; bit.style.zIndex = '8'; bit.style.animation = 'cakeBit 1.4s ease-out forwards'; stage.appendChild(bit); setTimeout(() => bit.remove(), 1500) } }
+        function makeWish() { const flame = document.querySelector('#s4 .flame'); flame.style.opacity = '0'; flame.style.transform = 'scale(.2)'; document.getElementById('cakehint').textContent = 'Wish sent up to the stars! 🌟'; setTimeout(() => go(5), 550) }
+        function confetti() { const colors = ['#d889a8', '#b6a8d8', '#eac36f', '#9dbeb2', '#f4a9a9']; for (let i = 0; i < 65; i++) { const piece = document.createElement('i'); piece.className = 'confetti'; piece.style.left = Math.random() * 100 + 'vw'; piece.style.background = colors[i % colors.length]; piece.style.animationDelay = Math.random() * 1.3 + 's'; piece.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; document.body.appendChild(piece); setTimeout(() => piece.remove(), 4700) } }
+        function restart() { window.location.href = './'; }
+    </script>
+</body>
+
+</html>
